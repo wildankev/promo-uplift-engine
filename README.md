@@ -1,6 +1,24 @@
 # Promo Optimization Engine: Causal Inference & Uplift Modeling
 
+[![Streamlit App](https://img.shields.io/badge/Streamlit-Live_Dashboard-FF4B4B?logo=streamlit&logoColor=white)](https://promo-uplift-engine-hbb2kjti9py7frrwjgam6k.streamlit.app/)
+[![Python 3.13](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![Release v1.0.0](https://img.shields.io/badge/Release-v1.0.0-blue?logo=github)](https://github.com/wildankev/promo-uplift-engine/releases)
+[![Tests](https://img.shields.io/badge/Pytest-8%2F8_Passing-2EA44F?logo=pytest&logoColor=white)](./tests)
+
 An end-to-end **Product Data Science** project built on the **Kevin Hillstrom MineThatData E-Mail Analytics** randomized controlled trial (`n = 64,000`). Instead of predicting *who is likely to buy* (traditional propensity ML), this engine estimates each customer's **Conditional Average Treatment Effect (CATE)**—measuring the incremental lift *caused* by sending a promotional email—and optimizes **who to target** and **which campaign arm to send** (`Mens E-Mail`, `Womens E-Mail`, or `No E-Mail`).
+
+---
+
+## Live Interactive Demo
+
+**[Launch Live Dashboard on Streamlit Cloud](https://promo-uplift-engine-hbb2kjti9py7frrwjgam6k.streamlit.app/)**
+
+Explore all five interactive modules directly in the browser (powered by pre-computed artifacts & live model inference):
+1. **A/B Sanity & CUPED:** SRM Chi-Square check, Love plot covariate balance (`|SMD| < 0.10`), 3-arm breakdown, and CUPED variance reduction.
+2. **Uplift Benchmark & Qini:** Held-out Qini curves, AUUC, Uplift@K, and decile calibration comparing 5 causal estimators against `ResponseBaseline`.
+3. **Campaign ROI Simulator:** Adjust email cost, gross margin, and target cutoff % in real time to compare net profit vs. blast-all and propensity targeting.
+4. **SHAP & 4-Quadrant Personas:** Inspect global CATE drivers, persona segmentation (*Persuadables*, *Sure Things*, *Lost Causes*, *Sleeping Dogs*), and run **live What-If customer inference**.
+5. **Multi-Treatment Policy:** Inverse Propensity Weighting (IPW) off-policy evaluation (`Mens E-Mail` vs. `Womens E-Mail` vs. `No E-Mail`) with 95% bootstrap CIs.
 
 ---
 
@@ -118,3 +136,12 @@ python -m src.train
 # 4. Launch the interactive Streamlit dashboard
 streamlit run app/streamlit_app.py
 ```
+
+---
+
+## Releases
+
+### `v1.0.0` — Initial Public Release
+* Full causal & uplift pipeline (`src/`) covering experimental sanity checks (SRM, SMD, ATE, CUPED), 6 benchmarked estimators (`ResponseBaseline`, `SLearner`, `TLearner`, `XLearner`, `DRLearner`, `CausalForestDML`), SHAP CATE attribution, and pairwise `MultiTreatmentRecommender` with Hajek IPW evaluation.
+* Reproducible `8/8` `pytest` suite (`tests/`).
+* Deployed interactive 5-tab Streamlit Cloud dashboard with live What-If inference: [Launch App](https://promo-uplift-engine-hbb2kjti9py7frrwjgam6k.streamlit.app/).
