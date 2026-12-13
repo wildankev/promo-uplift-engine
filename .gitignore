@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.agents/
+.claude/
+data/raw/*.csv
+.streamlit/secrets.toml
+.DS_Store
+Thumbs.db

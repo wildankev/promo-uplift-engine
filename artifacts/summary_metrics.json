@@ -1,0 +1,543 @@
+{
+  "dataset": {
+    "rows": 64000,
+    "train_rows": 44800,
+    "test_rows": 19200,
+    "features": [
+      "recency",
+      "history",
+      "log_history",
+      "mens",
+      "womens",
+      "both_categories",
+      "newbie",
+      "history_per_recency",
+      "zip_code_Rural",
+      "zip_code_Suburban",
+      "zip_code_Urban",
+      "channel_Multichannel",
+      "channel_Phone",
+      "channel_Web"
+    ]
+  },
+  "srm": {
+    "groups": [
+      "Mens E-Mail",
+      "No E-Mail",
+      "Womens E-Mail"
+    ],
+    "observed_counts": {
+      "Mens E-Mail": 21307,
+      "No E-Mail": 21306,
+      "Womens E-Mail": 21387
+    },
+    "expected_counts": {
+      "Mens E-Mail": 21333.33,
+      "No E-Mail": 21333.33,
+      "Womens E-Mail": 21333.33
+    },
+    "chi2_stat": 0.20253125000000002,
+    "p_value": 0.9036929575604196,
+    "passed": true
+  },
+  "covariate_balance": {
+    "max_abs_smd": 0.011644190190724811,
+    "all_balanced": true
+  },
+  "arm_summary": [
+    {
+      "segment": "No E-Mail",
+      "users": 21306,
+      "visit_rate": 0.10616727682343002,
+      "conversion_rate": 0.005726086548390125,
+      "avg_spend": 0.6527893551112363,
+      "total_spend": 13908.33,
+      "share_pct": 33.290625,
+      "revenue_per_visitor": 6.14868700265252
+    },
+    {
+      "segment": "Mens E-Mail",
+      "users": 21307,
+      "visit_rate": 0.18275684047496127,
+      "conversion_rate": 0.01253109306800582,
+      "avg_spend": 1.4226165110057727,
+      "total_spend": 30311.69,
+      "share_pct": 33.2921875,
+      "revenue_per_visitor": 7.784203903441191
+    },
+    {
+      "segment": "Womens E-Mail",
+      "users": 21387,
+      "visit_rate": 0.151400383410483,
+      "conversion_rate": 0.008837144059475383,
+      "avg_spend": 1.0772015710478329,
+      "total_spend": 23038.11,
+      "share_pct": 33.4171875,
+      "revenue_per_visitor": 7.114919703520692
+    }
+  ],
+  "ate": {
+    "visit": {
+      "raw": {
+        "mean_treat": 0.16704923408441466,
+        "mean_ctrl": 0.10616727682343002,
+        "ate": 0.06088195726098464,
+        "relative_lift_pct": 57.345313059351845,
+        "se": 0.0027772876428052012,
+        "ci_low": 0.0554385735063783,
+        "ci_high": 0.06632534101559097,
+        "p_value": 5.09342031387153e-106
+      },
+      "cuped": {
+        "raw_ate": 0.06088195726098464,
+        "raw_se": 0.0027772876428052012,
+        "raw_ci_low": 0.0554385735063783,
+        "raw_ci_high": 0.06632534101559097,
+        "raw_p_value": 5.09342031387153e-106,
+        "cuped_ate": 0.06069422568529652,
+        "cuped_se": 0.0027392060419754436,
+        "cuped_ci_low": 0.05532548049679014,
+        "cuped_ci_high": 0.0660629708738029,
+        "cuped_p_value": 2.901826673811394e-108,
+        "variance_reduction_pct": 2.723557810944899
+      }
+    },
+    "conversion": {
+      "raw": {
+        "mean_treat": 0.010680657703658593,
+        "mean_ctrl": 0.005726086548390125,
+        "ate": 0.004954571155268468,
+        "relative_lift_pct": 86.5263057656967,
+        "se": 0.0007174467033822783,
+        "ci_low": 0.0035484014558122114,
+        "ci_high": 0.006360740854724724,
+        "p_value": 5.0444256110313655e-12
+      },
+      "cuped": {
+        "raw_ate": 0.004954571155268468,
+        "raw_se": 0.0007174467033822783,
+        "raw_ci_low": 0.0035484014558122114,
+        "raw_ci_high": 0.006360740854724724,
+        "raw_p_value": 5.0444256110313655e-12,
+        "cuped_ate": 0.004924583658873124,
+        "cuped_se": 0.0007167427786442338,
+        "cuped_ci_low": 0.0035197936265512616,
+        "cuped_ci_high": 0.006329373691194987,
+        "cuped_p_value": 6.4523589755384825e-12,
+        "variance_reduction_pct": 0.19613426500245668
+      }
+    },
+    "spend": {
+      "raw": {
+        "mean_treat": 1.2495854218391342,
+        "mean_ctrl": 0.6527893551112363,
+        "ate": 0.596796066727898,
+        "relative_lift_pct": 91.42245688522343,
+        "se": 0.11255620869106332,
+        "ci_low": 0.37618995145703965,
+        "ci_high": 0.8174021819987562,
+        "p_value": 1.1483719230445163e-07
+      },
+      "cuped": {
+        "raw_ate": 0.596796066727898,
+        "raw_se": 0.11255620869106332,
+        "raw_ci_low": 0.37618995145703965,
+        "raw_ci_high": 0.8174021819987562,
+        "raw_p_value": 1.1483719230445163e-07,
+        "cuped_ate": 0.5938517249094697,
+        "cuped_se": 0.11249771269404993,
+        "cuped_ci_low": 0.3733602596859974,
+        "cuped_ci_high": 0.814343190132942,
+        "cuped_p_value": 1.3051482813197608e-07,
+        "variance_reduction_pct": 0.10391394196650472
+      }
+    }
+  },
+  "best_models": {
+    "visit": "SLearner",
+    "conversion": "SLearner"
+  },
+  "benchmarks": {
+    "visit": [
+      {
+        "model": "SLearner",
+        "is_causal": true,
+        "auuc": 437.7360894576194,
+        "random_auuc": 389.2252816020025,
+        "qini_area": 48.51080785561692,
+        "qini_coeff": 0.030195301272056937,
+        "uplift_at_20": 0.09183161302407791,
+        "uplift_at_30": 0.08060386458122512
+      },
+      {
+        "model": "ResponseBaseline",
+        "is_causal": false,
+        "auuc": 433.3989050542325,
+        "random_auuc": 389.2252816020025,
+        "qini_area": 44.173623452230004,
+        "qini_coeff": 0.027495643288159424,
+        "uplift_at_20": 0.08668676422922778,
+        "uplift_at_30": 0.07544772478030445
+      },
+      {
+        "model": "TLearner",
+        "is_causal": true,
+        "auuc": 403.1976888553603,
+        "random_auuc": 389.2252816020025,
+        "qini_area": 13.972407253357801,
+        "qini_coeff": 0.008697052577782659,
+        "uplift_at_20": 0.07148437500000002,
+        "uplift_at_30": 0.07617704108622819
+      },
+      {
+        "model": "CausalForestDML",
+        "is_causal": true,
+        "auuc": 402.24185201269427,
+        "random_auuc": 389.2252816020025,
+        "qini_area": 13.01657041069177,
+        "qini_coeff": 0.008102096882195523,
+        "uplift_at_20": 0.06131291547958215,
+        "uplift_at_30": 0.05610571711334267
+      },
+      {
+        "model": "XLearner",
+        "is_causal": true,
+        "auuc": 399.83429396345883,
+        "random_auuc": 389.2252816020025,
+        "qini_area": 10.609012361456337,
+        "qini_coeff": 0.006603524835261197,
+        "uplift_at_20": 0.07702744418928584,
+        "uplift_at_30": 0.07070524519607109
+      },
+      {
+        "model": "DRLearner",
+        "is_causal": true,
+        "auuc": 394.5254419088458,
+        "random_auuc": 389.2252816020025,
+        "qini_area": 5.300160306843281,
+        "qini_coeff": 0.0032990573509239156,
+        "uplift_at_20": 0.07212573607120912,
+        "uplift_at_30": 0.06462045399072493
+      }
+    ],
+    "conversion": [
+      {
+        "model": "SLearner",
+        "is_causal": true,
+        "auuc": 42.08607707092122,
+        "random_auuc": 31.4305381727159,
+        "qini_area": 10.655538898205322,
+        "qini_coeff": 0.10147238375743303,
+        "uplift_at_20": 0.009512178470921104,
+        "uplift_at_30": 0.008490538208230137
+      },
+      {
+        "model": "ResponseBaseline",
+        "is_causal": false,
+        "auuc": 39.931403667795664,
+        "random_auuc": 31.4305381727159,
+        "qini_area": 8.500865495079765,
+        "qini_coeff": 0.08095349226610588,
+        "uplift_at_20": 0.00842244194890609,
+        "uplift_at_30": 0.00902570461585087
+      },
+      {
+        "model": "XLearner",
+        "is_causal": true,
+        "auuc": 39.72206054271889,
+        "random_auuc": 31.4305381727159,
+        "qini_area": 8.291522370002994,
+        "qini_coeff": 0.07895992383867062,
+        "uplift_at_20": 0.008992461743600445,
+        "uplift_at_30": 0.00720378479059353
+      },
+      {
+        "model": "CausalForestDML",
+        "is_causal": true,
+        "auuc": 38.74139446106591,
+        "random_auuc": 31.4305381727159,
+        "qini_area": 7.31085628835001,
+        "qini_coeff": 0.06962106956522322,
+        "uplift_at_20": 0.006703571920963225,
+        "uplift_at_30": 0.008919771825011743
+      },
+      {
+        "model": "DRLearner",
+        "is_causal": true,
+        "auuc": 38.070373687193005,
+        "random_auuc": 31.4305381727159,
+        "qini_area": 6.639835514477106,
+        "qini_coeff": 0.06323095845717695,
+        "uplift_at_20": 0.009774932208772272,
+        "uplift_at_30": 0.00888295541871274
+      },
+      {
+        "model": "TLearner",
+        "is_causal": true,
+        "auuc": 37.892323536195406,
+        "random_auuc": 31.4305381727159,
+        "qini_area": 6.461785363479507,
+        "qini_coeff": 0.06153539210218572,
+        "uplift_at_20": 0.00999523465850383,
+        "uplift_at_30": 0.007757611241217798
+      }
+    ]
+  },
+  "quadrants": {
+    "visit": [
+      {
+        "quadrant": "Persuadables",
+        "users": 6717,
+        "share_pct": 34.984375,
+        "mean_pred_cate": 0.08248438661617813,
+        "mean_baseline_prob": 0.11678668996940299,
+        "observed_treat_rate": 0.20188003581020592,
+        "observed_ctrl_rate": 0.12761227212094264,
+        "observed_uplift": 0.07426776368926327
+      },
+      {
+        "quadrant": "Sure Things",
+        "users": 5854,
+        "share_pct": 30.489583333333332,
+        "mean_pred_cate": 0.04490858434574377,
+        "mean_baseline_prob": 0.15006703677838754,
+        "observed_treat_rate": 0.1938618925831202,
+        "observed_ctrl_rate": 0.13168724279835392,
+        "observed_uplift": 0.06217464978476628
+      },
+      {
+        "quadrant": "Lost Causes",
+        "users": 6620,
+        "share_pct": 34.479166666666664,
+        "mean_pred_cate": 0.04502902752175976,
+        "mean_baseline_prob": 0.055817780740249526,
+        "observed_treat_rate": 0.10759493670886076,
+        "observed_ctrl_rate": 0.0610200364298725,
+        "observed_uplift": 0.046574900278988265
+      },
+      {
+        "quadrant": "Sleeping Dogs",
+        "users": 9,
+        "share_pct": 0.046875,
+        "mean_pred_cate": -0.005964679271982619,
+        "mean_baseline_prob": 0.34356268241119836,
+        "observed_treat_rate": 0.5,
+        "observed_ctrl_rate": 0.6666666666666666,
+        "observed_uplift": -0.16666666666666663
+      }
+    ],
+    "conversion": [
+      {
+        "quadrant": "Persuadables",
+        "users": 6492,
+        "share_pct": 33.8125,
+        "mean_pred_cate": 0.008365698075374775,
+        "mean_baseline_prob": 0.004607055978596652,
+        "observed_treat_rate": 0.013679573382796198,
+        "observed_ctrl_rate": 0.005048187241854061,
+        "observed_uplift": 0.008631386140942138
+      },
+      {
+        "quadrant": "Sure Things",
+        "users": 5844,
+        "share_pct": 30.4375,
+        "mean_pred_cate": 0.0027584384782551193,
+        "mean_baseline_prob": 0.008593684779560816,
+        "observed_treat_rate": 0.011752682677567705,
+        "observed_ctrl_rate": 0.010880829015544042,
+        "observed_uplift": 0.0008718536620236639
+      },
+      {
+        "quadrant": "Lost Causes",
+        "users": 6213,
+        "share_pct": 32.359375,
+        "mean_pred_cate": 0.0033520312519651906,
+        "mean_baseline_prob": 0.0016814839112100593,
+        "observed_treat_rate": 0.006281710558105823,
+        "observed_ctrl_rate": 0.0019286403085824494,
+        "observed_uplift": 0.004353070249523374
+      },
+      {
+        "quadrant": "Sleeping Dogs",
+        "users": 651,
+        "share_pct": 3.390625,
+        "mean_pred_cate": -0.002413326427942026,
+        "mean_baseline_prob": 0.023605473544928604,
+        "observed_treat_rate": 0.013574660633484163,
+        "observed_ctrl_rate": 0.004784688995215311,
+        "observed_uplift": 0.008789971638268852
+      }
+    ]
+  },
+  "roi_highlights": {
+    "visit": {
+      "cost_per_email": 0.15,
+      "margin_rate": 0.4,
+      "optimal_target_pct": 100.0,
+      "optimal_net_profit": 1880.3262729254784,
+      "blast_all_net_profit": 1880.3262729254784,
+      "optimal_roi_pct": 65.28910669880133,
+      "budget_saved_pct": 0.0
+    },
+    "conversion": {
+      "cost_per_email": 0.15,
+      "margin_rate": 0.4,
+      "optimal_target_pct": 80.0,
+      "optimal_net_profit": 1887.801706440011,
+      "blast_all_net_profit": 855.3989501242572,
+      "optimal_roi_pct": 81.93583795312549,
+      "budget_saved_pct": 20.0
+    }
+  },
+  "shap": {
+    "visit": {
+      "base_value": 0.05800625851144855,
+      "used_surrogate": true,
+      "surrogate_r2": 0.9358267969940428,
+      "top_features": [
+        {
+          "feature": "womens",
+          "mean_abs_shap": 0.017349171660448453,
+          "corr_with_cate_shap": 0.9791702529904365,
+          "direction": "Positive (+)"
+        },
+        {
+          "feature": "history",
+          "mean_abs_shap": 0.0048274287073587895,
+          "corr_with_cate_shap": -0.0976431538449283,
+          "direction": "Negative (-)"
+        },
+        {
+          "feature": "mens",
+          "mean_abs_shap": 0.004290194848031294,
+          "corr_with_cate_shap": 0.7907887109355662,
+          "direction": "Positive (+)"
+        },
+        {
+          "feature": "recency",
+          "mean_abs_shap": 0.0028891377945984903,
+          "corr_with_cate_shap": -0.1578674670024301,
+          "direction": "Negative (-)"
+        },
+        {
+          "feature": "newbie",
+          "mean_abs_shap": 0.0024271829207188136,
+          "corr_with_cate_shap": -0.7074683149235631,
+          "direction": "Negative (-)"
+        }
+      ]
+    },
+    "conversion": {
+      "base_value": 0.004714033834276868,
+      "used_surrogate": true,
+      "surrogate_r2": 0.804727217690339,
+      "top_features": [
+        {
+          "feature": "history_per_recency",
+          "mean_abs_shap": 0.0011656669490823584,
+          "corr_with_cate_shap": -0.4936993507685614,
+          "direction": "Negative (-)"
+        },
+        {
+          "feature": "both_categories",
+          "mean_abs_shap": 0.0009615557221093385,
+          "corr_with_cate_shap": 0.9127461932599689,
+          "direction": "Positive (+)"
+        },
+        {
+          "feature": "history",
+          "mean_abs_shap": 0.0007412949282528392,
+          "corr_with_cate_shap": 0.6085956392778828,
+          "direction": "Positive (+)"
+        },
+        {
+          "feature": "channel_Phone",
+          "mean_abs_shap": 0.0006592621455142488,
+          "corr_with_cate_shap": -0.9334579391371401,
+          "direction": "Negative (-)"
+        },
+        {
+          "feature": "recency",
+          "mean_abs_shap": 0.0005448548064556906,
+          "corr_with_cate_shap": -0.500278620525036,
+          "direction": "Negative (-)"
+        }
+      ]
+    }
+  },
+  "ipw_policy_evaluation": {
+    "visit": {
+      "Personalized Policy": {
+        "policy_value": 0.18341285500770269,
+        "se": 0.004374859521985187,
+        "ci_low": 0.1747535598674039,
+        "ci_high": 0.19142927694853532,
+        "matched_samples": 6521,
+        "effective_sample_ratio": 0.3396354166666667
+      },
+      "Always Mens E-Mail": {
+        "policy_value": 0.1827284105131414,
+        "se": 0.004335146332164051,
+        "ci_low": 0.17377578020278148,
+        "ci_high": 0.19085598330324208,
+        "matched_samples": 6392,
+        "effective_sample_ratio": 0.3329166666666667
+      },
+      "Always Womens E-Mail": {
+        "policy_value": 0.15134039900249371,
+        "se": 0.004630490214927635,
+        "ci_low": 0.14228585704075528,
+        "ci_high": 0.16055018400408724,
+        "matched_samples": 6416,
+        "effective_sample_ratio": 0.33416666666666667
+      },
+      "Always No E-Mail": {
+        "policy_value": 0.10622653316645807,
+        "se": 0.003859497318504055,
+        "ci_low": 0.09868248829636322,
+        "ci_high": 0.11444853434027069,
+        "matched_samples": 6392,
+        "effective_sample_ratio": 0.3329166666666667
+      }
+    },
+    "spend": {
+      "Personalized Policy": {
+        "policy_value": 1.1944229183960053,
+        "se": 0.1953561736210796,
+        "ci_low": 0.8185851378340745,
+        "ci_high": 1.5800418387775252,
+        "matched_samples": 6521,
+        "effective_sample_ratio": 0.3396354166666667
+      },
+      "Always Mens E-Mail": {
+        "policy_value": 1.2756852315394243,
+        "se": 0.22853108847495246,
+        "ci_low": 0.884960386598164,
+        "ci_high": 1.7829752263634646,
+        "matched_samples": 6392,
+        "effective_sample_ratio": 0.3329166666666667
+      },
+      "Always Womens E-Mail": {
+        "policy_value": 1.1495698254364088,
+        "se": 0.2003925560413506,
+        "ci_low": 0.7634779992113319,
+        "ci_high": 1.5086728837646972,
+        "matched_samples": 6416,
+        "effective_sample_ratio": 0.33416666666666667
+      },
+      "Always No E-Mail": {
+        "policy_value": 0.5926752190237797,
+        "se": 0.12979103761204008,
+        "ci_low": 0.3685842447912058,
+        "ci_high": 0.8728281250401311,
+        "matched_samples": 6392,
+        "effective_sample_ratio": 0.3329166666666667
+      }
+    }
+  },
+  "recommended_arm_share_pct": {
+    "mens_email": 73.30208333333333,
+    "womens_email": 25.473958333333336,
+    "control": 1.2239583333333333
+  }
+}
